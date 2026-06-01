@@ -1,0 +1,75 @@
+package vacations_work;
+
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class Find_even_odd_from_list {
+
+	public static void main(String[] args) {
+		
+	//  ===>>  initializing variables
+		
+			int n , i , j ;
+			n = i = j = 0;
+			ArrayList<Integer> list = new ArrayList<Integer>();
+			Scanner sc = new Scanner(System.in);
+			
+		// ===>>  Size of Array
+			
+			while(true)
+			{
+				try 
+				{
+					System.out.print("Enter the size of Array :- ");
+					n = sc.nextInt();
+					if(n <= 1)
+					{
+						System.out.println("Array size cannot be 0 or less than 0.");
+						continue;
+					}
+					break;
+				} 
+				catch (Exception e)
+				{
+					System.out.println("Please enter integer type value :- ");
+					sc.nextLine();
+				}
+			}
+					
+		//  ===>>  input for the elements of Array
+					
+			while(true)
+			{
+				try 
+				{
+					for(i = j ; i < n ; i++)
+					{
+						System.out.print("Enter element number " +(i+1) +" :- ");
+						list.add(sc.nextInt());
+					}
+					break;
+				} 
+				catch (Exception e) 
+				{
+					j = i;
+					System.out.println("Only integer type values are Allowed :- ");
+					sc.nextLine();
+				}
+			}
+			sc.close();
+			
+			//  ===>>  finding even and odd
+			
+			for(int k = 0 ; k < n ; k++)
+			{
+				if(list.get(k) % 2 == 0)
+				{
+					System.out.println(list.get(k) +" is Even.");
+				}
+				else
+				{
+					System.out.println(list.get(k) +" is Odd.");
+				}
+			}
+	}
+}
